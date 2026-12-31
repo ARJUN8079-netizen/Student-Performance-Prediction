@@ -107,16 +107,11 @@ if st.button("Predict Final Percentage", use_container_width=True):
     }])
 
     try:
-        # Remove Student_ID because it was removed during training
-        input_data = input_data.drop(
-            columns=["Student_ID"]
-        )
+    prediction = model.predict(input_data)[0]
 
-        prediction = model.predict(input_data)[0]
+    st.success(
+        f"Predicted Final Percentage: {prediction:.2f}%"
+    )
 
-        st.success(
-            f"Predicted Final Percentage: {prediction:.2f}%"
-        )
-
-    except Exception as e:
-        st.error(f"Prediction Error: {e}")
+except Exception as e:
+    st.error(f"Prediction Error: {e}")
