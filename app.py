@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -19,17 +20,21 @@ def load_model():
     )
     return joblib.load(model_path)
 
+
+# Handle model loading errors
 try:
     model = load_model()
 except Exception as e:
     st.error(f"Model Loading Error: {e}")
     st.stop()
 
+
 # App heading
 st.title("🎓 Student Performance Prediction System")
 st.write("Enter student details to predict Final Percentage.")
 
 st.divider()
+
 
 # Student details
 st.subheader("Student Information")
@@ -85,6 +90,7 @@ pass_fail = st.selectbox("Pass/Fail", ["Pass", "Fail"])
 
 st.divider()
 
+
 # Prediction button
 if st.button("Predict Final Percentage", use_container_width=True):
 
@@ -106,12 +112,13 @@ if st.button("Predict Final Percentage", use_container_width=True):
         "Pass_Fail": pass_fail
     }])
 
+    # Make prediction
     try:
-    prediction = model.predict(input_data)[0]
+        prediction = model.predict(input_data)[0]
 
-    st.success(
-        f"Predicted Final Percentage: {prediction:.2f}%"
-    )
+        st.success(
+            f"Predicted Final Percentage: {prediction:.2f}%"
+        )
 
-except Exception as e:
-    st.error(f"Prediction Error: {e}")
+    except Exception as e:
+        st.error(f"Prediction Error: {e}")
